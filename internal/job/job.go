@@ -7,19 +7,19 @@ import (
 )
 
 type Job struct {
-	ID         uuid.UUID
-	Type       string
-	Payload    json.RawMessage
-	Status     jobStatus
-	CreatedAt  time.Time
-	UpgradedAt time.Time
-	Attemtps   int
+	ID        uuid.UUID
+	Type      string
+	Payload   json.RawMessage
+	Status    JobStatus
+	CreatedAt time.Time
+	UpdatedAt time.Time
+	Attemtps  int
 }
 
-type jobStatus int
+type JobStatus int
 
 const (
-	pending jobStatus = iota
+	pending JobStatus = iota
 	processing
 	completed
 	failed
@@ -27,12 +27,12 @@ const (
 
 func NewJob(jobtype string, payload json.RawMessage) *Job {
 	return &Job{
-		ID:         uuid.New(),
-		Type:       jobtype,
-		Payload:    payload,
-		Status:     pending,
-		CreatedAt:  time.Now().UTC(),
-		UpgradedAt: time.Now().UTC(),
-		Attemtps:   0,
+		ID:        uuid.New(),
+		Type:      jobtype,
+		Payload:   payload,
+		Status:    pending,
+		CreatedAt: time.Now().UTC(),
+		UpdatedAt: time.Now().UTC(),
+		Attemtps:  0,
 	}
 }
