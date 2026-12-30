@@ -27,7 +27,10 @@ const (
 	Failed
 )
 
-var InvalidTransition = errors.New("Transition not allowed")
+const maxAttemps = 5
+
+var invalidTransition = errors.New("Transition not allowed")
+var maxAttempsExceeds = errors.New("Maximum attemps reached")
 
 func NewJob(jobtype string, payload json.RawMessage) *Job {
 	return &Job{
@@ -41,31 +44,40 @@ func NewJob(jobtype string, payload json.RawMessage) *Job {
 	}
 }
 
-func Ok(j JobStatus) bool {
-	return true
+func (j *Job) MarkProcessing() error {
+	if j.Status != Pending {
+		return invalidTransition
+	}
+	j.Status = Processing
+	j.Attempts++
+	j.UpdatedAt = time.Now().UTC()
+	return nil
 }
 
-func (j *Job) ChangeStatus() error {
-	if j.Status == Completed || j.Status == Failed {
-		return InvalidTransition
+func (j *Job) MarkFailed() error {
+	if j.Status != Processing {
+		return invalidTransition
 	}
-	switch j.Status {
-	case Pending:
-		j.Status = Processing
-	case Processing:
-		if !Ok(j.Status) {
-			j.Status = Failed
-		} else {
-			j.Status = Completed
-		}
+	j.Status = Failed
+	j.UpdatedAt = time.Now().UTC()
+	return nil
+}
+
+func (j *Job) MarkCompleted() error {
+	if j.Status != Processing {
+		return invalidTransition
 	}
+	j.Status = Completed
 	j.UpdatedAt = time.Now().UTC()
 	return nil
 }
 
 func (j *Job) Retry() error {
 	if j.Status != Failed {
-		return InvalidTransition
+		return invalidTransition
+	}
+	if j.Attempts >= maxAttemps {
+		return maxAttempsExceeds
 	}
 	j.Status = Pending
 	j.UpdatedAt = time.Now().UTC()

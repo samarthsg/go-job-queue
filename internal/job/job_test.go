@@ -12,6 +12,13 @@ func TestJob(t *testing.T) {
   		"item": "wireless-mouse",
   		"quantity": 2
 	}`)
-	test := NewJob("retrive", p)
-	fmt.Printf("%+v\n", test)
+	test := NewJob("Testing", p)
+	test.MarkProcessing()
+	fmt.Println(test)
+	test.MarkFailed()
+	fmt.Println(test)
+	test.MarkProcessing()
+	fmt.Println(test)
+	test.MarkCompleted()
+	fmt.Println(test)
 }
