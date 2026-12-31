@@ -27,10 +27,10 @@ const (
 	Failed
 )
 
-const maxAttemps = 5
+const maxAttempts = 5
 
 var invalidTransition = errors.New("Transition not allowed")
-var maxAttempsExceeds = errors.New("Maximum attemps reached")
+var maxAttemptsExceeds = errors.New("Maximum attemps reached")
 
 func NewJob(jobtype string, payload json.RawMessage) *Job {
 	now := time.Now().UTC()
@@ -77,8 +77,8 @@ func (j *Job) Retry() error {
 	if j.Status != Failed {
 		return invalidTransition
 	}
-	if j.Attempts >= maxAttemps {
-		return maxAttempsExceeds
+	if j.Attempts >= maxAttempts {
+		return maxAttemptsExceeds
 	}
 	j.Status = Pending
 	j.UpdatedAt = time.Now().UTC()

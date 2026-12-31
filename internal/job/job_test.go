@@ -250,10 +250,10 @@ func TestJob_Retry(t *testing.T) {
 		{
 			name:           "failed at cap is rejected",
 			startStatus:    Failed,
-			startAttempts:  maxAttemps,
-			wantErr:        maxAttempsExceeds,
+			startAttempts:  maxAttempts,
+			wantErr:        maxAttemptsExceeds,
 			wantStatus:     Failed,
-			wantAttempts:   maxAttemps,
+			wantAttempts:   maxAttempts,
 			wantUpdatedChg: false,
 		},
 		{
