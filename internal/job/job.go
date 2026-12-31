@@ -33,13 +33,14 @@ var invalidTransition = errors.New("Transition not allowed")
 var maxAttempsExceeds = errors.New("Maximum attemps reached")
 
 func NewJob(jobtype string, payload json.RawMessage) *Job {
+	now := time.Now().UTC()
 	return &Job{
 		ID:        uuid.New(),
 		Type:      jobtype,
 		Payload:   payload,
 		Status:    Pending,
-		CreatedAt: time.Now().UTC(),
-		UpdatedAt: time.Now().UTC(),
+		CreatedAt: now,
+		UpdatedAt: now,
 		Attempts:  0,
 	}
 }
